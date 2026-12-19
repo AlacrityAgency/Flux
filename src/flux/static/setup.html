@@ -1,307 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flux v0.7.0 Setup & Quickstart Wizard</title>
-<link rel="icon" type="image/svg+xml" href="static/flux.svg">
-<style>
-  :root {
-    --bg: #0A0A0A;
-    --surface: #141414;
-    --border: rgba(255, 255, 255, 0.08);
-    --border-highlight: rgba(186, 237, 145, 0.35);
-    --text: #F2F2EE;
-    --text-muted: #8E8E8A;
-    --accent: #BAED91;
-    --accent-glow: rgba(186, 237, 145, 0.15);
-    --danger: #E06C75;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 40px 20px;
-    background-image: 
-      radial-gradient(circle at 85% 10%, rgba(186, 237, 145, 0.08) 0%, transparent 40%),
-      radial-gradient(circle at 15% 90%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
-  }
-
-  .wizard-card {
-    width: 100%;
-    max-width: 820px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 36px 44px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-  }
-
-  .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 24px;
-    margin-bottom: 28px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .brand svg { width: 36px; height: 36px; }
-  .brand h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
-  .version-tag {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-glow);
-    border: 1px solid var(--border-highlight);
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
-
-  .step-nav {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 32px;
-  }
-  .step-tab {
-    padding: 10px 14px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--border);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .step-tab.active {
-    background: var(--accent-glow);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .step-content { display: none; }
-  .step-content.active { display: block; }
-
-  h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
-  p.subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
-
-  .option-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin-bottom: 16px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .option-card:hover {
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.04);
-  }
-  .option-card.selected {
-    border-color: var(--accent);
-    background: var(--accent-glow);
-  }
-  .opt-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-  .opt-info p { font-size: 13px; color: var(--text-muted); }
-  .opt-badge {
-    font-size: 12px;
-    font-family: ui-monospace, monospace;
-    font-weight: 700;
-    color: var(--accent);
-    padding: 4px 10px;
-    background: rgba(0, 0, 0, 0.4);
-    border-radius: 6px;
-  }
-
-  .code-block {
-    background: #000;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 20px;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    font-size: 14px;
-    color: #C8C8C4;
-    line-height: 1.6;
-    margin: 16px 0;
-    position: relative;
-    overflow-x: auto;
-  }
-  .code-block span.comment { color: #6A6A64; }
-  .code-block span.cmd { color: var(--accent); }
-
-  .actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 36px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-  }
-  .btn {
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .btn-primary {
-    background: var(--accent);
-    color: #0A0A0A;
-    border: none;
-  }
-  .btn-primary:hover {
-    background: #cbf3a9;
-    box-shadow: 0 0 15px rgba(186, 237, 145, 0.4);
-  }
-  .btn-secondary {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.05);
-  }
-
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--accent);
-  }
-  .pulse {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 6px var(--accent);
-  }
-</style>
+<meta name="theme-color" content="#06080b">
+<title>Flux v0.7.0 Setup &amp; Quickstart Wizard</title>
+<link rel="icon" type="image/svg+xml" href="/static/flux.svg">
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/setup.css">
+<script src="/static/setup.js" defer></script>
 </head>
 <body>
 
-<div class="wizard-card">
-  <!-- Header -->
-  <div class="header">
+<main class="wizard-card">
+  <header class="header">
     <div class="brand">
-      <svg viewBox="0 0 256 256" fill="#F2F2EE">
+      <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
         <polygon points="48,40 220,40 192,84 92,84 92,180 64,224 48,224"/>
         <polygon points="106,110 178,110 150,154 106,154"/>
-        <polygon fill="#BAED91" points="150,180 218,180 190,224 122,224"/>
+        <polygon opacity="0.8" points="150,180 218,180 190,224 122,224"/>
       </svg>
-      <h1>Flux Setup & Launcher</h1>
+      <h1>Flux Setup &amp; Launcher</h1>
       <span class="version-tag">v0.7.0 Open Source</span>
     </div>
-    <div class="status-pill"><div class="pulse"></div> Ready to Configure</div>
-  </div>
+    <div class="status-pill"><span class="pulse" aria-hidden="true"></span> Ready to Configure</div>
+  </header>
 
-  <!-- Step Navigation -->
-  <div class="step-nav">
-    <div class="step-tab active" onclick="showStep(1)">1. Install Mode</div>
-    <div class="step-tab" onclick="showStep(2)">2. Model Engine</div>
-    <div class="step-tab" onclick="showStep(3)">3. Workspace</div>
-    <div class="step-tab" onclick="showStep(4)">4. Launch & Verify</div>
-  </div>
+  <nav class="step-nav" role="tablist" aria-label="Setup steps">
+    <button type="button" role="tab" aria-selected="true" class="step-tab active" data-step="1">1. Install Mode</button>
+    <button type="button" role="tab" aria-selected="false" class="step-tab" data-step="2">2. Model Engine</button>
+    <button type="button" role="tab" aria-selected="false" class="step-tab" data-step="3">3. Workspace</button>
+    <button type="button" role="tab" aria-selected="false" class="step-tab" data-step="4">4. Launch &amp; Verify</button>
+  </nav>
 
-  <!-- Step 1: Install Mode -->
-  <div class="step-content active" id="step-1">
+  <section class="step-content active" id="step-1" role="tabpanel">
     <h2>Choose Installation Method</h2>
     <p class="subtitle">Flux can run directly from an installer binary, via Python source, or as a background headless daemon.</p>
 
-    <div class="option-card selected" onclick="selectInstall('standalone', this)">
+    <button type="button" class="option-card selected" data-group="install" data-install="standalone" aria-pressed="true">
       <div class="opt-info">
         <h3>Windows Desktop Executable (1-Click)</h3>
         <p>Uses <code>dist/Flux.exe</code> or GitHub Release asset without manual Python compilation.</p>
       </div>
-      <div class="opt-badge">Flux.exe · 89 MB</div>
-    </div>
+      <span class="opt-badge">Flux.exe · 89 MB</span>
+    </button>
 
-    <div class="option-card" onclick="selectInstall('unix', this)">
+    <button type="button" class="option-card" data-group="install" data-install="unix" aria-pressed="false">
       <div class="opt-info">
-        <h3>Linux & macOS Universal Installer (1-Click Script)</h3>
-        <p>Sets up <code>~/.local/share/flux</code>, Python venv, <code>flux</code> & <code>flux-serve</code> CLI, and Desktop application launcher.</p>
+        <h3>Linux &amp; macOS Universal Installer (1-Click Script)</h3>
+        <p>Sets up <code>~/.local/share/flux</code>, Python venv, <code>flux</code> &amp; <code>flux-serve</code> CLI, and Desktop application launcher.</p>
       </div>
-      <div class="opt-badge">bash install.sh</div>
-    </div>
+      <span class="opt-badge">bash install.sh</span>
+    </button>
 
-    <div class="option-card" onclick="selectInstall('source', this)">
+    <button type="button" class="option-card" data-group="install" data-install="source" aria-pressed="false">
       <div class="opt-info">
         <h3>Python Pip Editable (Developer Mode)</h3>
         <p>Cross-platform source installation with tree-sitter bindings and testing suite.</p>
       </div>
-      <div class="opt-badge">pip install -e .</div>
-    </div>
+      <span class="opt-badge">pip install -e .</span>
+    </button>
 
-    <div class="option-card" onclick="selectInstall('daemon', this)">
+    <button type="button" class="option-card" data-group="install" data-install="daemon" aria-pressed="false">
       <div class="opt-info">
         <h3>Headless CI / Server Daemon (Linux / Mac / Win)</h3>
         <p>Runs headless orchestration server with token auth and live socket streams.</p>
       </div>
-      <div class="opt-badge">flux daemon</div>
-    </div>
-  </div>
+      <span class="opt-badge">flux daemon</span>
+    </button>
+  </section>
 
-  <!-- Step 2: Model Engine -->
-  <div class="step-content" id="step-2">
+  <section class="step-content" id="step-2" role="tabpanel">
     <h2>Select Your Model Provider</h2>
     <p class="subtitle">Connect your existing accounts or free local inference engines without vendor lock-in.</p>
 
-    <div class="option-card selected" onclick="selectCard(this)">
+    <button type="button" class="option-card selected" data-group="provider" aria-pressed="true">
       <div class="opt-info">
-        <h3>Local Ollama (100% Free & Offline)</h3>
+        <h3>Local Ollama (100% Free &amp; Offline)</h3>
         <p>Connects to <code>http://127.0.0.1:11434</code> (qwen3-coder, deepseek-r1, gemma4).</p>
       </div>
-      <div class="opt-badge">Zero API Cost</div>
-    </div>
+      <span class="opt-badge">Zero API Cost</span>
+    </button>
 
-    <div class="option-card" onclick="selectCard(this)">
+    <button type="button" class="option-card" data-group="provider" aria-pressed="false">
       <div class="opt-info">
         <h3>Google Gemini API</h3>
         <p>Native high-speed inference on <code>gemini-3.8-flash</code> and <code>gemini-flash-lite</code>.</p>
       </div>
-      <div class="opt-badge">Google Free Tier</div>
-    </div>
+      <span class="opt-badge">Google Free Tier</span>
+    </button>
 
-    <div class="option-card" onclick="selectCard(this)">
+    <button type="button" class="option-card" data-group="provider" aria-pressed="false">
       <div class="opt-info">
         <h3>OpenRouter Free Tier (:free models)</h3>
         <p>Auto-discovers and connects to open-source models with zero credit requirements.</p>
       </div>
-      <div class="opt-badge">:free Models</div>
-    </div>
+      <span class="opt-badge">:free Models</span>
+    </button>
 
-    <div class="option-card" onclick="selectCard(this)">
+    <button type="button" class="option-card" data-group="provider" aria-pressed="false">
       <div class="opt-info">
-        <h3>Claude Code & Codex Official CLIs</h3>
-        <p>Hooks into existing CLI subscriptions with OAuth token reuse & quota tracking.</p>
+        <h3>Claude Code &amp; Codex Official CLIs</h3>
+        <p>Hooks into existing CLI subscriptions with OAuth token reuse &amp; quota tracking.</p>
       </div>
-      <div class="opt-badge">CLI Native</div>
-    </div>
-  </div>
+      <span class="opt-badge">CLI Native</span>
+    </button>
+  </section>
 
-  <!-- Step 3: Workspace Config -->
-  <div class="step-content" id="step-3">
+  <section class="step-content" id="step-3" role="tabpanel">
     <h2>Agentic Harness Features</h2>
     <p class="subtitle">All 6 v0.7.0 agentic engineering capabilities are enabled by default.</p>
 
@@ -315,82 +121,24 @@
       &nbsp;&nbsp;"checkpoints": { "backend": <span class="cmd">"shadow-git"</span>, "auto_snap": true }<br>
       }
     </div>
-  </div>
+  </section>
 
-  <!-- Step 4: Launch & Verify -->
-  <div class="step-content" id="step-4">
+  <section class="step-content" id="step-4" role="tabpanel">
     <h2>Launch Flux Workspace</h2>
     <p class="subtitle">Run the command below or launch directly from your Desktop shortcut.</p>
 
-    <div class="code-block" id="launch-code">
-      <span class="comment"># 1. Start the Flux Web & Agentic Engine</span><br>
-      <span class="cmd">python -m flux serve --host 127.0.0.1 --port 8000</span><br><br>
-      <span class="comment"># 2. Or run desktop installer</span><br>
-      <span class="cmd">.\Install-Flux.bat</span>
-    </div>
+    <div class="code-block" id="launch-code"></div>
 
-    <p style="font-size: 14px; color: var(--text-muted); margin-top: 16px;">
-      Once started, visit <a href="http://127.0.0.1:8000" target="_blank" style="color: var(--accent); font-weight: 700;">http://127.0.0.1:8000</a> to interact with the workspace, or <a href="http://127.0.0.1:8000/attention" target="_blank" style="color: var(--accent); font-weight: 700;">/attention</a> for the multi-agent inbox.
+    <p class="launch-note">
+      Once started, visit <a href="/">Flux Workspace</a> to interact with your organization, or <a href="/attention">/attention</a> for the multi-agent inbox.
     </p>
-  </div>
+  </section>
 
-  <!-- Footer Actions -->
-  <div class="actions">
-    <button class="btn btn-secondary" id="btn-back" onclick="prevStep()">Back</button>
-    <div style="font-size: 13px; color: var(--text-muted);" id="step-indicator">Step 1 of 4</div>
-    <button class="btn btn-primary" id="btn-next" onclick="nextStep()">Continue &rarr;</button>
-  </div>
-</div>
-
-<script>
-  let currentStep = 1;
-
-  function showStep(s) {
-    currentStep = s;
-    document.querySelectorAll('.step-tab').forEach((el, idx) => {
-      el.classList.toggle('active', idx + 1 === s);
-    });
-    document.querySelectorAll('.step-content').forEach((el, idx) => {
-      el.classList.toggle('active', idx + 1 === s);
-    });
-    document.getElementById('step-indicator').innerText = `Step ${s} of 4`;
-    document.getElementById('btn-back').style.visibility = s === 1 ? 'hidden' : 'visible';
-    document.getElementById('btn-next').innerText = s === 4 ? 'Finish & Open Flux' : 'Continue →';
-  }
-
-  function nextStep() {
-    if (currentStep < 4) {
-      showStep(currentStep + 1);
-    } else {
-      window.location.href = 'http://127.0.0.1:8000';
-    }
-  }
-
-  function prevStep() {
-    if (currentStep > 1) showStep(currentStep - 1);
-  }
-
-  function selectCard(el) {
-    el.parentElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-  }
-
-  function selectInstall(mode, el) {
-    selectCard(el);
-    const box = document.getElementById('launch-code');
-    if (mode === 'standalone') {
-      box.innerHTML = `<span class="comment"># Windows 1-Click Installer</span><br><span class="cmd">.\\Install-Flux.bat</span><br><br><span class="comment"># Or run compiled desktop binary directly:</span><br><span class="cmd">.\\dist\\Flux.exe</span>`;
-    } else if (mode === 'unix') {
-      box.innerHTML = `<span class="comment"># Linux & macOS 1-Click Universal Installer</span><br><span class="cmd">chmod +x install.sh && ./install.sh</span><br><br><span class="comment"># Then launch directly from terminal anywhere:</span><br><span class="cmd">flux serve --port 8000</span>`;
-    } else if (mode === 'source') {
-      box.innerHTML = `<span class="comment"># Install editable dependencies</span><br><span class="cmd">python -m pip install -e ".[agentic,dev]"</span><br><br><span class="comment"># Run workspace</span><br><span class="cmd">python -m flux serve --port 8000</span>`;
-    } else if (mode === 'daemon') {
-      box.innerHTML = `<span class="comment"># Headless Daemon (TCP / UDS)</span><br><span class="cmd">flux daemon --host 127.0.0.1 --port 8040 --max-parallel 3</span>`;
-    }
-  }
-
-  showStep(1);
-</script>
+  <footer class="actions">
+    <button type="button" class="btn btn-secondary is-hidden" id="btn-back">Back</button>
+    <div class="step-indicator" id="step-indicator">Step 1 of 4</div>
+    <button type="button" class="btn btn-primary" id="btn-next">Continue &rarr;</button>
+  </footer>
+</main>
 </body>
 </html>
-

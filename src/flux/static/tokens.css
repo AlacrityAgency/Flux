@@ -1,0 +1,279 @@
+/* ============================================================================
+   ALACRITY DESIGN SYSTEM TOKENS FOR FLUX
+   Obsidian (#06080b), Slate (#0b0e13 -> #eceff4), Pure White (#ffffff).
+   Brand rule: Black + Slate + White carry ~97% of the UI.
+   --accent is MONOCHROME (#e9ecf1/#ffffff dark, #0b0e13 light).
+   Emerald (--signal) is strictly for tiny status dots and live signals.
+   ============================================================================ */
+
+@font-face {
+  font-family: 'Peyda';
+  src: url('/static/fonts/Peyda-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Peyda';
+  src: url('/static/fonts/Peyda-SemiBold.woff2') format('woff2');
+  font-weight: 600 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('/static/fonts/Geist-500.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/static/fonts/Vazirmatn.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* --- LAYER 1: PRIMITIVES --- */
+:root {
+  --p-black-950: #06080b;
+  --p-slate-925: #0b0e13;
+  --p-slate-900: #11151d;
+  --p-slate-850: #161b25;
+  --p-slate-800: #1d2430;
+  --p-slate-700: #2a3342;
+  --p-slate-500: #647084;
+  --p-slate-400: #949dab;
+  --p-slate-300: #c4cbd6;
+  --p-slate-100: #eceff4;
+
+  --p-white: #ffffff;
+  --p-alabaster-50: #f3f5f8;
+  --p-alabaster-100: #e7ebf0;
+
+  --p-emerald-300: #6ee7b7;
+  --p-emerald-400: #34d399;
+  --p-emerald-500: #10b981;
+  --p-emerald-600: #059669;
+  --p-emerald-700: #047857;
+  --p-emerald-800: #065f46;
+
+  --p-amber-400: #fbbf24;
+  --p-amber-700: #92400e;
+  --p-crimson-400: #f87171;
+  --p-crimson-500: #ef4444;
+  --p-crimson-700: #b91c1c;
+
+  /* Typography Stacks (offline bundled Geist + Vazirmatn/Peyda) */
+  --font-en: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-fa: 'Vazirmatn', 'Peyda', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Strict Type Scale (12px floor) */
+  --text-xs: 0.75rem;      /* 12px hard floor */
+  --text-sm: 0.875rem;     /* 14px primary UI */
+  --text-base: 0.9375rem;  /* 15px body */
+  --text-lg: 1.125rem;     /* 18px lead */
+  --text-xl: 1.375rem;     /* 22px card/page header */
+  --text-2xl: 1.75rem;     /* 28px hero/main heading */
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Architectural Radii */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-pill: 999px;
+
+  /* Precision Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 170ms;
+  --t-mid: 300ms;
+
+  /* Flux Typography Aliases */
+  --font: var(--font-fa);
+  --latin: var(--font-en);
+  --radius: var(--r-lg);
+}
+
+/* --- LAYER 2: SEMANTIC TOKENS (DARK DEFAULT) --- */
+:root,
+html[data-theme="dark"],
+:root[data-theme="dark"] {
+  --bg: var(--p-black-950);
+  --bg-alt: var(--p-slate-925);
+  --panel: var(--p-slate-925);
+  --sidebar: var(--p-slate-925);
+  --surface: var(--p-slate-900);
+  --surface-elevated: var(--p-slate-850);
+  --surface-hover: var(--p-slate-800);
+  --raised: var(--p-slate-850);
+  --hover: var(--p-slate-800);
+
+  --line: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-accent: rgba(255, 255, 255, 0.32);
+
+  --fg: var(--p-white);
+  --fg-body: var(--p-slate-100);
+  --fg-muted: var(--p-slate-400);
+  --fg-subtle: var(--p-slate-300);
+
+  /* Flux semantic text aliases (WCAG AA on Obsidian/Slate) */
+  --text: var(--p-slate-100);
+  --muted: var(--p-slate-400);
+  --faint: #8490a3;
+
+  /* Monochrome Accent */
+  --accent: #e9ecf1;
+  --accent-solid: var(--p-white);
+  --accent-fg: var(--p-black-950);
+  --accent-ink: var(--p-black-950);
+  --accent-soft: rgba(255, 255, 255, 0.06);
+  --accent-glow: rgba(255, 255, 255, 0.08);
+
+  --btn: var(--p-white);
+  --btn-ink: var(--p-black-950);
+  --btn-primary-bg: var(--accent-solid);
+  --btn-primary-fg: var(--accent-fg);
+
+  --fill: var(--p-slate-800);
+  --fill-line: var(--p-slate-700);
+  --fill-ink: var(--p-white);
+  --fill-sub: var(--p-slate-300);
+
+  /* Signal: Emerald strictly for tiny status dots / live indicators */
+  --signal: var(--p-emerald-400);
+  --signal-soft: rgba(52, 211, 153, 0.14);
+
+  /* Semantic states */
+  --ok: var(--p-emerald-400);
+  --ok-bg: rgba(255, 255, 255, 0.06);
+  --warn: var(--p-amber-400);
+  --warn-bg: rgba(251, 191, 36, 0.12);
+  --bad: var(--p-crimson-400);
+  --bad-bg: rgba(248, 113, 113, 0.12);
+  --danger: var(--p-crimson-400);
+  --status-err-bg: rgba(239, 68, 68, 0.13);
+  --status-err-border: rgba(239, 68, 68, 0.42);
+
+  --dot: #1d2430;
+  --header-glass: rgba(11, 14, 19, 0.82);
+  --card-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%);
+  --backdrop: rgba(6, 8, 11, 0.82);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-modal: 0 32px 88px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  color-scheme: dark;
+}
+
+/* --- LAYER 2: SEMANTIC TOKENS (LIGHT MODE) --- */
+html[data-theme="light"],
+:root[data-theme="light"] {
+  --bg: var(--p-white);
+  --bg-alt: var(--p-alabaster-50);
+  --panel: var(--p-alabaster-50);
+  --sidebar: var(--p-alabaster-50);
+  --surface: var(--p-white);
+  --surface-elevated: var(--p-white);
+  --surface-hover: var(--p-alabaster-100);
+  --raised: var(--p-alabaster-100);
+  --hover: #dfe4ec;
+
+  --line: rgba(11, 14, 19, 0.08);
+  --border: rgba(11, 14, 19, 0.12);
+  --border-strong: rgba(11, 14, 19, 0.22);
+  --border-accent: rgba(11, 14, 19, 0.34);
+
+  --fg: var(--p-slate-925);
+  --fg-body: var(--p-slate-800);
+  --fg-muted: #4b5565;
+  --fg-subtle: #374151;
+
+  --text: var(--p-slate-925);
+  --muted: #4b5565;
+  --faint: #596579;
+
+  /* Monochrome Accent */
+  --accent: var(--p-slate-925);
+  --accent-solid: var(--p-slate-925);
+  --accent-fg: var(--p-white);
+  --accent-ink: var(--p-white);
+  --accent-soft: rgba(11, 14, 19, 0.05);
+  --accent-glow: rgba(11, 14, 19, 0.06);
+
+  --btn: var(--p-slate-925);
+  --btn-ink: var(--p-white);
+  --btn-primary-bg: var(--accent-solid);
+  --btn-primary-fg: var(--accent-fg);
+
+  --fill: var(--p-alabaster-100);
+  --fill-line: #cbd2dc;
+  --fill-ink: var(--p-slate-925);
+  --fill-sub: #475569;
+
+  /* Signal: Emerald strictly for tiny status dots / live indicators */
+  --signal: var(--p-emerald-700);
+  --signal-soft: rgba(4, 120, 87, 0.1);
+
+  /* Semantic states */
+  --ok: var(--p-emerald-700);
+  --ok-bg: rgba(11, 14, 19, 0.05);
+  --warn: var(--p-amber-700);
+  --warn-bg: rgba(146, 64, 14, 0.1);
+  --bad: var(--p-crimson-700);
+  --bad-bg: rgba(185, 28, 28, 0.09);
+  --danger: var(--p-crimson-700);
+  --status-err-bg: rgba(185, 28, 28, 0.08);
+  --status-err-border: rgba(185, 28, 28, 0.34);
+
+  --dot: #d0d7e2;
+  --header-glass: rgba(255, 255, 255, 0.86);
+  --card-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 100%);
+  --backdrop: rgba(11, 14, 19, 0.48);
+  --shadow: 0 1px 2px rgba(11, 14, 19, 0.06), 0 8px 24px rgba(11, 14, 19, 0.06);
+  --shadow-card: 0 14px 36px rgba(11, 14, 19, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-modal: 0 28px 72px rgba(11, 14, 19, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  color-scheme: light;
+}
+
+/* Global accessible focus ring & selection */
+::selection {
+  background: var(--accent-solid);
+  color: var(--accent-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html[lang="en"] {
+  --font: var(--font-en);
+}
+
+html[lang="fa"] {
+  --font: var(--font-fa);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
