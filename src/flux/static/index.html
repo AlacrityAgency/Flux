@@ -6,7 +6,8 @@
   <title>Flux — فضای شخصی پنج Agent</title>
   <link rel="icon" href="/static/flux.svg" type="image/svg+xml">
   <link rel="manifest" href="/static/manifest.webmanifest">
-  <meta name="theme-color" content="#171717">
+  <meta name="theme-color" content="#06080b">
+  <link rel="stylesheet" href="/static/tokens.css">
   <link rel="stylesheet" href="/static/app.css">
   <script src="/static/app.js" defer></script>
 <script src="/static/native.js" defer></script></head>
@@ -305,19 +306,19 @@
   <dialog id="settings-dialog"><div class="dialog-shell"><div class="dialog-heading"><div><span class="eyebrow">Flux · نسخهٔ شخصی</span><h2>تنظیمات</h2></div><button class="icon-btn" data-close="settings-dialog" aria-label="بستن" data-icon="close"></button></div><div id="connection-info" class="connection-info"></div><h3>مدل‌های تیم</h3><div id="settings-models"></div><button type="button" class="secondary-button" id="settings-agents">مدیریت Agentها و مدل‌ها</button><div class="settings-note"><span data-icon="lock"></span><p>کلید API فقط از محیط پردازش خوانده می‌شود و در گفت‌وگو یا حافظه ذخیره نمی‌شود. تعرفه‌های مدل‌ها هنوز تأیید نشده‌اند.</p></div><button class="secondary-button" id="settings-theme"><span data-icon="sun"></span>تغییر حالت روشن / تیره</button></div></dialog>
   <dialog id="rename-dialog"><form id="rename-form" class="dialog-shell"><div class="dialog-heading"><h2>نام گفت‌وگو</h2><button type="button" class="icon-btn" data-close="rename-dialog" aria-label="بستن" data-icon="close"></button></div><input id="rename-input" maxlength="160" required aria-label="عنوان گفت‌وگو"><div class="dialog-footer"><button class="primary-button">ذخیره</button></div></form></dialog>
   <dialog id="agent-output-dialog">
-    <div class="dialog-shell wide-dialog" style="max-width:860px;width:95vw">
+    <div class="dialog-shell wide-dialog agent-dialog-shell">
       <div class="dialog-heading">
         <div>
           <span class="eyebrow" id="dialog-agent-role">نقش عامل</span>
           <h2 id="dialog-agent-title">خروجی اختصاصی عامل</h2>
         </div>
-        <div style="display:flex;align-items:center;gap:8px">
+        <div class="agent-dialog-actions">
           <button type="button" class="secondary-button mini" id="dialog-copy-agent-output"><span data-icon="copy"></span>کپی گزارش</button>
           <button type="button" class="icon-btn" data-close="agent-output-dialog" aria-label="بستن" data-icon="close"></button>
         </div>
       </div>
-      <div class="agent-dialog-meta" id="dialog-agent-meta" style="display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--raised);border-radius:8px;font-size:12px;margin:10px 0"></div>
-      <div class="markdown agent-dialog-content" id="dialog-agent-content" style="max-height:65vh;overflow-y:auto;padding:10px;border:1px solid var(--line);border-radius:8px"></div>
+      <div class="agent-dialog-meta" id="dialog-agent-meta"></div>
+      <div class="markdown agent-dialog-content" id="dialog-agent-content"></div>
     </div>
   </dialog>
   <dialog id="confirm-dialog"><div class="dialog-shell"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="dialog-footer"><button class="secondary-button" data-close="confirm-dialog">انصراف</button><button class="danger-button" id="confirm-action">حذف</button></div></div></dialog>
